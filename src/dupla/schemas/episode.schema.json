@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dupla:0.1:episode",
+  "title": "DUPLA v0.1 episode",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "dupla-episode/0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state_spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "control_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "control_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "audio_samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "audio_sample_rate": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "control_hz",
+        "control_steps",
+        "audio_samples",
+        "audio_sample_rate"
+      ]
+    },
+    "streams": {
+      "type": "object",
+      "properties": {
+        "audio": {
+          "type": "object",
+          "properties": {
+            "user": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "path"
+              ]
+            },
+            "robot": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          },
+          "required": [
+            "user",
+            "robot"
+          ]
+        },
+        "rgb": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 5,
+              "maxItems": 5
+            },
+            "cameras": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "first_tick": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "layout": {
+              "const": "MVHWC"
+            },
+            "color": {
+              "const": "RGB"
+            },
+            "sampling_hz": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "path",
+            "shape",
+            "cameras",
+            "first_tick",
+            "layout",
+            "color",
+            "sampling_hz"
+          ]
+        },
+        "trajectory": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ground_truth": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "axis": {
+                    "enum": [
+                      "state",
+                      "interval",
+                      "event"
+                    ]
+                  }
+                },
+                "required": [
+                  "axis"
+                ]
+              },
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+              }
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      "required": [
+        "audio",
+        "rgb",
+        "trajectory"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "action_spec_id",
+    "state_spec_id",
+    "clock",
+    "streams",
+    "events"
+  ],
+  "$defs": {
+    "event": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "user",
+            "robot"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "clip_start_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clip_end_sample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "voice_onset_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "voice_offset_sample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "word_alignment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        "voiced_intervals": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 1
+        },
+        "control_op": {
+          "oneOf": [
+            {
+              "enum": [
+                "set",
+                "chat",
+                "pause",
+                "resume",
+                "cancel",
+                "push"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "enum": [
+                    "set",
+                    "chat",
+                    "pause",
+                    "resume",
+                    "cancel",
+                    "push"
+                  ]
+                },
+                "goal_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "op"
+              ]
+            }
+          ]
+        },
+        "determination_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ref_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "category",
+        "text",
+        "clip_start_sample",
+        "clip_end_sample",
+        "voice_onset_sample",
+        "voice_offset_sample",
+        "word_alignment",
+        "voiced_intervals"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "user"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "control_op",
+              "determination_sample"
+            ]
+          },
+          "else": {
+            "required": [
+              "ref_event_id"
+            ]
+          }
+        }
+      ]
+    },
+    "word": {
+      "type": "object",
+      "properties": {
+        "word": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_sample": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "word",
+        "start_sample",
+        "end_sample"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+include src/dupla/py.typed
+include LICENSE FORMAT.md README.md ARCHITECTURE.md CHANGELOG.md
+recursive-include src/dupla/schemas *.json
+recursive-include src/dupla/conformance/golden *
+recursive-include tests *.py

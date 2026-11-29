@@ -1,0 +1,54 @@
+{
+  "cross_word": {
+    "episode": "reference",
+    "tick": 2,
+    "horizon": 1,
+    "robot_speaking": true,
+    "robot_text": []
+  },
+  "word_end": {
+    "sample": 330,
+    "word": "moving"
+  },
+  "interruption": {
+    "at_sample": 300,
+    "played_words": [
+      {
+        "word": "Okay",
+        "start_sample": 92,
+        "end_sample": 120
+      }
+    ],
+    "planned_but_unfinished": "moving"
+  },
+  "fork": {
+    "pair": "cut",
+    "physics_tick": 3,
+    "audio_sample": 300,
+    "user_text": [
+      {
+        "word": "Go",
+        "start_sample": 20,
+        "end_sample": 90
+      }
+    ],
+    "robot_text": [
+      {
+        "word": "Okay",
+        "start_sample": 92,
+        "end_sample": 120
+      }
+    ]
+  },
+  "hardware": {
+    "episode": "so100",
+    "state_field": "joint_position",
+    "action_count": 4,
+    "state_count": 5,
+    "ground_truth": {}
+  },
+  "evidence": {
+    "start": "not_evaluable",
+    "finish": "evaluable"
+  }
+}

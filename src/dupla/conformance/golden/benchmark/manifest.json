@@ -1,0 +1,25 @@
+{
+  "schema": "dupla-benchmark/0.1",
+  "eval_mode": "end_to_end",
+  "formal": false,
+  "profile": "profile.yaml",
+  "latency_anchor": "voice_offset_sample",
+  "speech_provenance": {
+    "kind": "conformance"
+  },
+  "reference_branch_enabled": false,
+  "scenarios": [
+    {
+      "id": "move_then_stop",
+      "scenario": "cases/move_then_stop.json",
+      "base_id": "setup",
+      "paradigm": "pause",
+      "source_program": "conformance",
+      "group": {
+        "voice": "unseen",
+        "wording": "unseen",
+        "script": "unseen"
+      }
+    }
+  ]
+}

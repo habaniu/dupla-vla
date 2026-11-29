@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dupla:0.1:benchmark_case",
+  "title": "DUPLA v0.1 benchmark_case",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "dupla-case/0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "env_binding": {
+          "$ref": "#/$defs/env_binding"
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/media"
+          }
+        }
+      },
+      "required": [
+        "env_binding",
+        "audio"
+      ],
+      "not": {
+        "required": [
+          "initial"
+        ]
+      }
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "goals": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/goal"
+          }
+        },
+        "events": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/milestone"
+          }
+        },
+        "concurrent_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trigger": {
+                "enum": [
+                  "ready",
+                  "motion",
+                  "paused",
+                  "robot_voiced"
+                ]
+              },
+              "requires_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "during_control_reply": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "event",
+              "after"
+            ]
+          }
+        },
+        "reference_branch": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "fork_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "condition": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "requires_evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "fork_at",
+                "condition"
+              ]
+            }
+          ]
+        },
+        "keep_policy_during_dialogue": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "goals",
+        "events",
+        "milestones",
+        "concurrent_events"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "assets",
+    "rules"
+  ],
+  "$defs": {
+    "env_binding": {
+      "type": "object",
+      "properties": {
+        "backend": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "spec": {
+          "type": "object"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ]
+          }
+        }
+      },
+      "required": [
+        "backend",
+        "spec",
+        "capabilities"
+      ]
+    },
+    "media": {
+      "type": "object",
+      "properties": {
+        "wav": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wav_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "voice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voice_split": {
+          "const": "eval"
+        }
+      },
+      "required": [
+        "wav",
+        "wav_sha256",
+        "voice",
+        "voice_split"
+      ]
+    },
+    "goal": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "verifier": {
+          "$ref": "#/$defs/verifier"
+        }
+      },
+      "required": [
+        "description",
+        "verifier"
+      ]
+    },
+    "verifier": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+        },
+        "spec": {
+          "type": "object"
+        },
+        "requires_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "spec"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "control_op": {
+          "enum": [
+            "set",
+            "chat",
+            "pause",
+            "resume",
+            "cancel",
+            "push"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "voice_onset_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "voice_offset_sample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "t_det_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "word_alignment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interrupts_answer": {
+          "type": "boolean"
+        },
+        "accepted_answers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dialogue_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "while_reply_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after_reply_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before_answer_to": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "control_op",
+        "text",
+        "voice_onset_sample",
+        "voice_offset_sample",
+        "t_det_sample"
+      ]
+    },
+    "word": {
+      "type": "object",
+      "properties": {
+        "word": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_sample": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_sample": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "word",
+        "start_sample",
+        "end_sample"
+      ]
+    },
+    "milestone": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "enum": [
+            "motion",
+            "stop",
+            "goal",
+            "clarification",
+            "cancel",
+            "return"
+          ]
+        },
+        "trigger": {
+          "enum": [
+            "ready",
+            "motion",
+            "paused"
+          ]
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requires_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "probe": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "check",
+        "trigger"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "goal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "goal"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

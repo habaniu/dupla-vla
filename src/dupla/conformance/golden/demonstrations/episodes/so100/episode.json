@@ -1,0 +1,43 @@
+{
+  "id": "so100",
+  "schema": "dupla-episode/0.1",
+  "state_spec_id": "so100_joint",
+  "action_spec_id": "so100_joint",
+  "clock": {
+    "control_steps": 4,
+    "audio_samples": 3200,
+    "audio_sample_rate": 24000,
+    "control_hz": 30
+  },
+  "events": [],
+  "streams": {
+    "rgb": {
+      "shape": [
+        5,
+        1,
+        24,
+        32,
+        3
+      ],
+      "layout": "MVHWC",
+      "color": "RGB",
+      "cameras": [
+        "top"
+      ],
+      "first_tick": 0,
+      "sampling_hz": 30,
+      "path": "rgb.npz"
+    },
+    "trajectory": {
+      "path": "trajectory.h5"
+    },
+    "audio": {
+      "user": {
+        "path": "user.wav"
+      },
+      "robot": {
+        "path": "robot.wav"
+      }
+    }
+  }
+}

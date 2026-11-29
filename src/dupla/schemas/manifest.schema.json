@@ -1,0 +1,496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dupla:0.1:manifest",
+  "title": "DUPLA v0.1 manifest",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/demonstrations"
+    },
+    {
+      "$ref": "#/$defs/benchmark"
+    },
+    {
+      "$ref": "#/$defs/shards"
+    }
+  ],
+  "$defs": {
+    "demonstrations": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "dupla-dataset/0.1"
+        },
+        "info": {
+          "type": "object",
+          "properties": {
+            "episode_granularity": {
+              "const": true
+            }
+          },
+          "required": [
+            "episode_granularity"
+          ]
+        },
+        "event_audio": {
+          "type": "object"
+        },
+        "action_specs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          },
+          "minProperties": 1
+        },
+        "state_specs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/state_spec"
+          },
+          "minProperties": 1
+        },
+        "episodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/episode_index"
+          }
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/family"
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pair"
+          }
+        },
+        "windows_index": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_fallback_episode_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema",
+        "info",
+        "event_audio",
+        "action_specs",
+        "state_specs",
+        "episodes",
+        "families",
+        "pairs"
+      ]
+    },
+    "state_spec": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "dtype": {
+                "enum": [
+                  "float16",
+                  "float32",
+                  "float64",
+                  "int8",
+                  "int16",
+                  "int32",
+                  "int64",
+                  "uint8",
+                  "uint16",
+                  "uint32",
+                  "uint64",
+                  "bool"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "frame": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "shape",
+              "dtype",
+              "unit",
+              "frame"
+            ]
+          },
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+          },
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "fields"
+      ]
+    },
+    "episode_index": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene": {
+          "type": "object",
+          "properties": {
+            "suite": {
+              "type": "string",
+              "minLength": 1
+            },
+            "task_id": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": []
+        },
+        "source_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paradigms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "split",
+        "scene",
+        "source_kind",
+        "family_id",
+        "path"
+      ]
+    },
+    "family": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_episode_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "pair_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "member_episode_ids",
+        "pair_ids"
+      ]
+    },
+    "pair": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paradigm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branches": {
+          "type": "object",
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "intervention": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "reference",
+            "intervention"
+          ]
+        },
+        "intervention_event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fork": {
+          "type": "object",
+          "properties": {
+            "physics_fork_tick": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "audio_fork_sample": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "prefix_sha256": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "minProperties": 1
+            }
+          },
+          "required": [
+            "physics_fork_tick",
+            "audio_fork_sample",
+            "prefix_sha256"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "family_id",
+        "paradigm",
+        "branches",
+        "intervention_event_id",
+        "fork"
+      ]
+    },
+    "benchmark": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "dupla-benchmark/0.1"
+        },
+        "eval_mode": {
+          "const": "end_to_end"
+        },
+        "formal": {
+          "type": "boolean"
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "latency_anchor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "speech_provenance": {
+          "type": "object"
+        },
+        "reference_branch_enabled": {
+          "type": "boolean"
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case_index"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "eval_mode",
+        "formal",
+        "profile",
+        "latency_anchor",
+        "speech_provenance",
+        "reference_branch_enabled",
+        "scenarios"
+      ]
+    },
+    "case_index": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paradigm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_program": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "object",
+          "properties": {
+            "voice": {
+              "enum": [
+                "seen",
+                "unseen"
+              ]
+            },
+            "wording": {
+              "enum": [
+                "seen",
+                "unseen"
+              ]
+            },
+            "script": {
+              "enum": [
+                "seen",
+                "unseen"
+              ]
+            }
+          },
+          "required": [
+            "voice",
+            "wording",
+            "script"
+          ]
+        },
+        "suite": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_id": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "scenario",
+        "base_id",
+        "paradigm",
+        "source_program",
+        "group"
+      ]
+    },
+    "shards": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "dupla-shards/0.1"
+        },
+        "shards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shard"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema",
+        "shards"
+      ]
+    },
+    "shard": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "manifest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "episode_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "family_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "pair_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "manifest",
+        "episode_ids",
+        "family_ids",
+        "pair_ids"
+      ]
+    }
+  }
+}

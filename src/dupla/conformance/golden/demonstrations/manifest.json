@@ -1,0 +1,132 @@
+{
+  "schema": "dupla-dataset/0.1",
+  "info": {
+    "name": "DUPLA golden",
+    "episode_granularity": true
+  },
+  "event_audio": {},
+  "state_specs": {
+    "fixture_cartesian": {
+      "fields": {
+        "handle_position": {
+          "shape": [
+            1
+          ],
+          "dtype": "float32",
+          "unit": "m",
+          "frame": "world"
+        }
+      }
+    },
+    "so100_joint": {
+      "fields": {
+        "joint_position": {
+          "shape": [
+            6
+          ],
+          "dtype": "float32",
+          "unit": "upstream_native",
+          "frame": "joint"
+        }
+      }
+    }
+  },
+  "action_specs": {
+    "fixture_cartesian": {
+      "dimensions": [
+        "delta_x"
+      ],
+      "unit": "m"
+    },
+    "so100_joint": {
+      "dimensions": [
+        "main_shoulder_pan",
+        "main_shoulder_lift",
+        "main_elbow_flex",
+        "main_wrist_flex",
+        "main_wrist_roll",
+        "main_gripper"
+      ],
+      "units": "as_recorded"
+    }
+  },
+  "episodes": [
+    {
+      "id": "reference",
+      "split": "train",
+      "source_kind": "conformance",
+      "scene": {
+        "name": "table"
+      },
+      "family_id": "fork",
+      "path": "episodes/reference/episode.json"
+    },
+    {
+      "id": "intervention",
+      "split": "train",
+      "source_kind": "conformance",
+      "scene": {
+        "name": "table"
+      },
+      "family_id": "fork",
+      "path": "episodes/intervention/episode.json"
+    },
+    {
+      "id": "so100",
+      "split": "train",
+      "source_kind": "hardware_excerpt",
+      "scene": {
+        "name": "so100"
+      },
+      "family_id": "hardware",
+      "path": "episodes/so100/episode.json"
+    }
+  ],
+  "families": [
+    {
+      "id": "fork",
+      "member_episode_ids": [
+        "reference",
+        "intervention"
+      ],
+      "pair_ids": [
+        "cut"
+      ]
+    },
+    {
+      "id": "hardware",
+      "member_episode_ids": [
+        "so100"
+      ],
+      "pair_ids": []
+    }
+  ],
+  "pairs": [
+    {
+      "id": "cut",
+      "family_id": "fork",
+      "paradigm": "interruption",
+      "branches": {
+        "reference": "reference",
+        "intervention": "intervention"
+      },
+      "intervention_event_id": "u1",
+      "fork": {
+        "physics_fork_tick": 3,
+        "audio_fork_sample": 300,
+        "prefix_sha256": {
+          "actions": "75664b4da1c08de9e8fad52303cc458b3e420edde6591e58761e138cc5e3f163",
+          "executed_actions": "75664b4da1c08de9e8fad52303cc458b3e420edde6591e58761e138cc5e3f163",
+          "states/handle_position": "4c9c4f354e74153db012329d71c8562ec23e498148174b2c49de58f45d47cdbe",
+          "rgb_frames": "435d0bfa32e0c1a40dedd3827cc53283491cc5a5ae11cb1003b7391a1c10d418",
+          "rgb_ticks": "c431e82c011aea2f542a2a9f84785b221781ca9fc905cbf2d67b1177f67e5efa",
+          "user_pcm": "519bed98955f9ec1ed033a8886492327b04e058dd1e4219d03b55a34813092d6",
+          "robot_pcm": "5a41d6cb26b80f210c0300f562f5ef4f510526fa1b5476dc58f70d598fb8ec30",
+          "user_text": "d583f28ef1fb70a72bc0a86345689553a4b428f0d6ec234887f67a5de5ae94c9",
+          "robot_text": "6c2e0e067e958842133a8753b14606644a4f6c65c1356cbf74c59952f0179adb"
+        }
+      }
+    }
+  ],
+  "windows_index": "windows.jsonl"
+}

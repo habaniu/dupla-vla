@@ -1,0 +1,157 @@
+{
+  "id": "intervention",
+  "schema": "dupla-episode/0.1",
+  "state_spec_id": "fixture_cartesian",
+  "action_spec_id": "fixture_cartesian",
+  "clock": {
+    "control_steps": 8,
+    "audio_samples": 800,
+    "audio_sample_rate": 1000,
+    "control_hz": 10
+  },
+  "events": [
+    {
+      "id": "u0",
+      "role": "user",
+      "text": "Go.",
+      "category": "instruction",
+      "word_alignment": [
+        {
+          "word": "Go",
+          "start_sample": 10,
+          "end_sample": 80
+        }
+      ],
+      "clip_start_sample": 10,
+      "clip_end_sample": 95,
+      "voice_onset_sample": 20,
+      "voice_offset_sample": 90,
+      "voiced_intervals": [
+        [
+          20,
+          90
+        ]
+      ],
+      "control_op": "set",
+      "determination_sample": 90
+    },
+    {
+      "id": "r0",
+      "role": "robot",
+      "text": "Okay",
+      "category": "ack",
+      "word_alignment": [
+        {
+          "word": "Okay",
+          "start_sample": 12,
+          "end_sample": 40
+        }
+      ],
+      "clip_start_sample": 80,
+      "clip_end_sample": 300,
+      "voice_onset_sample": 90,
+      "voice_offset_sample": 300,
+      "voiced_intervals": [
+        [
+          90,
+          125
+        ],
+        [
+          160,
+          300
+        ]
+      ],
+      "ref_event_id": "u0"
+    },
+    {
+      "id": "u1",
+      "role": "user",
+      "text": "Stop.",
+      "category": "instruction",
+      "word_alignment": [
+        {
+          "word": "Stop",
+          "start_sample": 0,
+          "end_sample": 85
+        }
+      ],
+      "clip_start_sample": 300,
+      "clip_end_sample": 389,
+      "voice_onset_sample": 300,
+      "voice_offset_sample": 385,
+      "voiced_intervals": [
+        [
+          300,
+          385
+        ]
+      ],
+      "control_op": "pause",
+      "determination_sample": 385
+    },
+    {
+      "id": "r1",
+      "role": "robot",
+      "text": "Yes.",
+      "category": "ack",
+      "word_alignment": [
+        {
+          "word": "Yes.",
+          "start_sample": 5,
+          "end_sample": 65
+        }
+      ],
+      "clip_start_sample": 515,
+      "clip_end_sample": 590,
+      "voice_onset_sample": 520,
+      "voice_offset_sample": 580,
+      "voiced_intervals": [
+        [
+          520,
+          580
+        ]
+      ],
+      "ref_event_id": "u1"
+    }
+  ],
+  "streams": {
+    "rgb": {
+      "shape": [
+        5,
+        1,
+        2,
+        2,
+        3
+      ],
+      "layout": "MVHWC",
+      "color": "RGB",
+      "cameras": [
+        "front"
+      ],
+      "first_tick": 0,
+      "sampling_hz": null,
+      "path": "rgb.npz"
+    },
+    "trajectory": {
+      "path": "trajectory.h5",
+      "ground_truth": {
+        "phase": {
+          "axis": "interval"
+        },
+        "object_pose": {
+          "axis": "state"
+        },
+        "contact": {
+          "axis": "event"
+        }
+      }
+    },
+    "audio": {
+      "user": {
+        "path": "user.wav"
+      },
+      "robot": {
+        "path": "robot.wav"
+      }
+    }
+  }
+}

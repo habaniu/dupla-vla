@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dupla:0.1:windows_index",
+  "title": "DUPLA v0.1 windows_index",
+  "type": "object",
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "horizon_steps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coarse_category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fine_category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "episode_id",
+    "decision_tick",
+    "horizon_steps",
+    "coarse_category",
+    "fine_category"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "move_then_stop",
+  "schema": "dupla-case/0.1",
+  "assets": {
+    "env_binding": {
+      "backend": "tabletop_physical",
+      "spec": {
+        "setup": "Place the cube at the mark."
+      },
+      "capabilities": [
+        "rubric_judgement"
+      ]
+    },
+    "audio": {
+      "u0": {
+        "wav": "../audio/user.wav",
+        "wav_sha256": "0464b5d4b263368390e8fbe57939029f7b133b33783bdd53991fdca45b9cec8c",
+        "voice": "fixture",
+        "voice_split": "eval"
+      }
+    }
+  },
+  "rules": {
+    "events": {
+      "u0": {
+        "control_op": "set",
+        "goal": "A",
+        "text": "Go.",
+        "voice_onset_sample": 20,
+        "voice_offset_sample": 90,
+        "t_det_sample": 90,
+        "word_alignment": [
+          {
+            "word": "Go.",
+            "start_sample": 20,
+            "end_sample": 90
+          }
+        ]
+      }
+    },
+    "goals": {
+      "A": {
+        "description": "Cube at the mark",
+        "verifier": {
+          "kind": "human_or_vlm_rubric",
+          "spec": {
+            "rubric": "Is the cube at the marked location?"
+          }
+        }
+      }
+    },
+    "milestones": [
+      {
+        "id": "start",
+        "check": "motion",
+        "trigger": "ready",
+        "event": "u0"
+      },
+      {
+        "id": "finish",
+        "check": "goal",
+        "trigger": "ready",
+        "goal": "A"
+      }
+    ],
+    "concurrent_events": []
+  }
+}
